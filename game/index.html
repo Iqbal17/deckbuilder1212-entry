@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIDEBOUND — Deck of the Drowned Moon</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/battle.css">
+<link rel="stylesheet" href="css/map.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <header id="topbar">
+      <div id="game-title">🌙 TIDEBOUND</div>
+      <div id="run-stats"></div>
+      <div id="topbar-actions">
+        <button id="deck-button" class="bar-button" type="button">🃏 Deck <span id="deck-count">10</span></button>
+        <button id="sound-button" class="bar-button" type="button">🔊 Sound</button>
+        <button id="restart-button" class="bar-button" type="button">↻ New run</button>
+      </div>
+    </header>
+    <main id="screen"></main>
+    <div id="overlay" hidden></div>
+    <div id="toast" hidden></div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

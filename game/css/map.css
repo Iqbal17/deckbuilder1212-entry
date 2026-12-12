@@ -1,0 +1,54 @@
+/* The flooded-tower room map: branching nodes, paths, legend. */
+.map-screen { display: flex; height: 100%; }
+.map-board { position: relative; flex: 1; margin: 14px 8px 14px 26px; }
+.map-board svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-path { stroke: rgba(150, 220, 255, .38); stroke-width: 4; stroke-dasharray: 3 11;
+  stroke-linecap: round; fill: none; }
+.map-path.taken { stroke: #ffd970; stroke-dasharray: none; stroke-width: 5;
+  filter: drop-shadow(0 0 6px rgba(255, 200, 80, .8)); }
+.map-path.open { stroke: rgba(255, 233, 176, .95); stroke-dasharray: none; stroke-width: 5; }
+.map-node {
+  position: absolute; transform: translate(-50%, -50%); text-align: center; z-index: 3;
+  width: 86px; cursor: default;
+}
+.map-node .node-disc {
+  width: 66px; height: 66px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center;
+  font-size: 35px; background: radial-gradient(circle at 35% 28%, #2a7ca8, #0d3d5c 72%);
+  border: 3.5px solid rgba(170, 230, 255, .75); box-shadow: 0 8px 20px rgba(0, 0, 0, .55);
+}
+.map-node .node-label { font-size: 15px; font-weight: 800; color: #cfeeff; margin-top: 3px;
+  text-shadow: 0 2px 5px #000; }
+.map-node.reachable { cursor: pointer; }
+.map-node.reachable .node-disc {
+  border-color: #ffd970; background: radial-gradient(circle at 35% 28%, #ffe9b0, #e8a83d 75%);
+  animation: node-glow 1.5s ease-in-out infinite;
+}
+.map-node.reachable .node-label { color: #ffe9b0; font-size: 16.5px; }
+.map-node.reachable:hover .node-disc { transform: scale(1.18); }
+@keyframes node-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 217, 112, .55), 0 8px 20px rgba(0, 0, 0, .55); }
+  50% { box-shadow: 0 0 0 13px rgba(255, 217, 112, 0), 0 8px 20px rgba(0, 0, 0, .55); }
+}
+.shot-mode .map-node.reachable .node-disc { animation: none;
+  box-shadow: 0 0 0 7px rgba(255, 217, 112, .35), 0 8px 20px rgba(0, 0, 0, .55); }
+.map-node.visited .node-disc { background: radial-gradient(circle at 35% 28%, #3d8a5f, #17452c 75%);
+  border-color: #8dffb0; }
+.map-node.current .node-disc { border-color: #fff; box-shadow: 0 0 0 5px rgba(255, 255, 255, .4); }
+.map-node.locked { opacity: .55; }
+.map-node.boss .node-disc { width: 92px; height: 92px; font-size: 52px;
+  background: radial-gradient(circle at 35% 28%, #a83d5f, #4d1024 75%); border-color: #ffb3c9; }
+.map-node.boss.reachable .node-disc { border-color: #ffd970; }
+.map-node.elite .node-disc { border-color: #ffb59d;
+  background: radial-gradient(circle at 35% 28%, #b05a2a, #5c2a0d 75%); }
+.map-side {
+  width: 300px; flex: none; margin: 14px 26px 14px 6px; padding: 22px 22px;
+  background: linear-gradient(180deg, rgba(10, 50, 76, .92), rgba(6, 34, 54, .92));
+  border: 2px solid rgba(140, 220, 255, .4); border-radius: 18px;
+}
+.map-side h2 { font-family: Georgia, serif; font-size: 31px; color: #ffe9b0; line-height: 1.15; }
+.map-side p { font-size: 18px; line-height: 1.45; color: #dff3ff; margin-top: 10px; }
+.map-legend { margin-top: 18px; display: grid; gap: 9px; font-size: 18px; font-weight: 700; }
+.map-legend span { display: flex; align-items: center; gap: 11px; }
+.map-legend i { font-style: normal; font-size: 24px; width: 34px; text-align: center; }
+.map-relics { margin-top: 18px; font-size: 17px; line-height: 1.5; color: #d9b8ff; }
+.map-relics b { color: #fff; display: block; font-size: 18px; margin-bottom: 3px; }
